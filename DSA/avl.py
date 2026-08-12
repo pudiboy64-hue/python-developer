@@ -1,0 +1,76 @@
+class treenode:
+    def __init__(self,data):
+        self.data=data
+        self.left=None
+        self.right=None
+        self.height=1
+def get_height(node):
+    if not node:
+        return 0
+    return node.height
+def get_balance(node):
+    if not node:
+        return 0
+    return get_height(node.left)-get_height(node.right)
+def rightrotation(y):
+    print("the right rotation",y.data)
+    x= y.left
+    t2=x.right
+    x.right=y
+    y.left=t2
+    x.height=1+max(get_height(x.left),get_height(x.right))
+    y.height=1+max(get_height(y.left),get_height(y.right))
+    return x
+def leftrotation(x):
+    print("the right rotation",x.data)
+    y=x.right
+    t2=y.left
+    y.left=x
+    x.right=t2
+    
+    x.height=1+max(get_height(x.left),get_height(x.right))
+    y.height=1+max(get_height(y.left),get_height(y.right))
+    return y
+def insert(node,data):
+    if not node:
+        return treenode(data)
+    if data<node.data:
+        node.left=insert(node.left,data)
+    elif data>node.data:
+        node.right=insert(node.right,data)
+    node.height = 1 + max(get_height(node.left), get_height(node.right))
+    balance = get_balance(node)
+
+  # Balancing the tree
+  # Left Left
+    if balance > 1 and get_balance(node.left) >= 0:
+     return rightrotation(node)
+
+  # Left Right
+    if balance > 1 and get_balance(node.left) < 0:
+     node.left = leftrotation(node.left)
+    return rightrotation(node)
+
+  # Right Right
+    if balance < -1 and get_balance(node.right) <= 0:
+     return leftrotation(node)
+
+  # Right Left
+    if balance < -1 and get_balance(node.right) > 0:
+     node.right = rightrotation(node.right)
+     return leftrotation(node)
+    return node 
+def inOrderTraversal(node):
+  if node is None:
+    return
+  inOrderTraversal(node.left)
+  print(node.data, end=", ")
+  inOrderTraversal(node.right)
+
+# Inserting nodes
+root = None
+letters = ['C', 'B', 'E', 'A', 'D', 'H', 'G', 'F']
+for letter in letters:
+  root = insert(root, letter)
+
+inOrderTraversal(root)
